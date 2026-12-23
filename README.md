@@ -62,6 +62,6 @@ npm run deploy:cf
 2. เข้าไปที่แพลตฟอร์ม Cloud (แนะนำ **Vercel** หรือ **Render**) แล้วกด **Import Project จาก GitHub**
 3. ตั้งค่า **Environment Variables** ในหน้า Dashboard ของ Cloud โดยอ้างอิงจากไฟล์ `.env.example`:
    - `GEMINI_API_KEY` = คีย์ Gemini API ของคุณ (สำคัญ)
-   - `GEMINI_MODEL` = `gemini-2.5-flash` (หรือรุ่นที่ต้องการ)
+   - `GEMINI_MODEL` = `gemini-3.5-flash-lite` (หรือรุ่นที่ต้องการ)
    - `NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_ORG_NAME`, `NEXT_PUBLIC_IT_PHONE`, `NEXT_PUBLIC_IT_LINE_URL`, `NEXT_PUBLIC_IT_LINE_ID`, `NEXT_PUBLIC_IT_EMAIL`, `NEXT_PUBLIC_IT_HOURS`
 4. กด **Deploy** ระบบจะ Build และเปิดใช้งานได้ทันที
