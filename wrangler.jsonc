@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "it-helpdesk-chatbot",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "GEMINI_MODEL": "gemini-2.5-flash",
+    "NEXT_PUBLIC_APP_NAME": "IT Helpdesk AI",
+    "NEXT_PUBLIC_ORG_NAME": "Organization IT Support",
+    "NEXT_PUBLIC_IT_PHONE": "02-123-4567 (ต่อ 1111)",
+    "NEXT_PUBLIC_IT_LINE_URL": "https://line.me/R/ti/p/@it-support-example",
+    "NEXT_PUBLIC_IT_LINE_ID": "@it-support-example",
+    "NEXT_PUBLIC_IT_EMAIL": "it-support@organization.local",
+    "NEXT_PUBLIC_IT_HOURS": "จันทร์ - ศุกร์ เวลา 08:30 - 17:30 น."
+  }
+}

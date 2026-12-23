@@ -34,7 +34,29 @@
 
 ---
 
-## การ Deploy ขึ้น Cloud ผ่าน GitHub (เช่น Vercel)
+## การ Deploy ขึ้น Cloudflare Workers (ผ่าน GitHub หรือ Wrangler)
+
+### วิธีที่ 1: เชื่อมต่อจาก GitHub บน Cloudflare Dashboard
+1. Push โค้ดขึ้น GitHub Repository ของคุณ
+2. เข้า [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Import a repository**
+3. เลือก Repository `MungMee2004/Chatbot` แล้วตั้งค่า:
+   - **Build command:** `npm run build:cf`
+   - **Deploy command:** `npx wrangler deploy`
+4. เพิ่ม Secret / Environment Variable:
+   - `GEMINI_API_KEY` = คีย์ Gemini API ของคุณ (ตั้งเป็น **Secret** / Encrypted)
+   - ค่าอื่นๆ เช่น `NEXT_PUBLIC_IT_PHONE`, `NEXT_PUBLIC_IT_LINE_URL`, `NEXT_PUBLIC_IT_EMAIL` สามารถแก้ไขได้ที่ไฟล์ `wrangler.jsonc` หรือใน Dashboard
+5. กด **Save and Deploy** จะได้ลิงก์ `https://it-helpdesk-chatbot.<subdomain>.workers.dev` พร้อมใช้งานทั้ง Desktop และมือถือ
+
+### วิธีที่ 2: Deploy จากเครื่องด้วย Wrangler CLI
+```bash
+npx wrangler login
+npx wrangler secret put GEMINI_API_KEY
+npm run deploy:cf
+```
+
+---
+
+## การ Deploy ขึ้น Cloud อื่นๆ (เช่น Vercel)
 
 1. Push โค้ดทั้งหมดขึ้น GitHub Repository ของคุณ
 2. เข้าไปที่แพลตฟอร์ม Cloud (แนะนำ **Vercel** หรือ **Render**) แล้วกด **Import Project จาก GitHub**
